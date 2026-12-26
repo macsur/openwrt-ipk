@@ -6,12 +6,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=smartdns
-PKG_VERSION:=1.2026.12.26-0458
+PKG_VERSION:=1.2026.12.26-1451
 PKG_RELEASE:=3
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://www.github.com/pymumu/smartdns.git
-PKG_SOURCE_VERSION:=9d9d8db3daf801a841897bf14f0cea0c75a2a9a6
+PKG_SOURCE_VERSION:=beec198bae8e0d061696ca158546e6f3982b04b6
 PKG_MIRROR_HASH:=skip
 
 SMARTDNS_WEBUI_VERSION:=1.0.0
@@ -73,7 +73,9 @@ define Package/smartdns/install
 	$(INSTALL_CONF) $(PKG_BUILD_DIR)/package/openwrt/blacklist-ip.conf $(1)/etc/smartdns/blacklist-ip.conf
 	$(INSTALL_CONF) $(PKG_BUILD_DIR)/package/openwrt/custom.conf $(1)/etc/smartdns/custom.conf
 	$(INSTALL_CONF) $(PKG_BUILD_DIR)/package/openwrt/files/etc/config/smartdns $(1)/etc/config/smartdns
-	$(INSTALL_DIR) $(1)/lib/upgrade/keep.d
+	$(INSTALL_DIR) $(1)/lib/upgrade/keep.d $(1)/usr/share/smartdns
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/package/openwrt/files/usr/share/smartdns/dnsmasq-restore.sh $(1)/usr/share/smartdns/dnsmasq-restore.sh
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/package/openwrt/files/usr/share/smartdns/subscription.sh $(1)/usr/share/smartdns/subscription.sh
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/package/openwrt/files/lib/upgrade/smartdns.sh $(1)/lib/upgrade/smartdns.sh
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/package/openwrt/files/lib/upgrade/keep.d/smartdns $(1)/lib/upgrade/keep.d/smartdns
 endef
